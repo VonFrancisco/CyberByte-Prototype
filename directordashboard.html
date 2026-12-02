@@ -200,5 +200,12 @@ me.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){if(e.
 document.addEventListener('click',function(e){if(!me.contains(e.target))t(false)});
 })();
 </script>
+
+<script type="module">
+  import { supabase } from './supabase.js'
+
+  console.log('Supabase connected!')
+</script>
+
 </body>
 </html>
