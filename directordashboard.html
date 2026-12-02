@@ -14,9 +14,10 @@
 
 <link rel="stylesheet" href="portal.css">
 <script src="portal-auth.js"></script>
+<script src="idle-timeout.js" defer></script>
 </head>
 <body>
-<div class="app" id="app"><aside class="side"><div class="logo"><span class="bolt"><i class="ph-fill ph-lightning"></i></span><span>F.L.A.S.H.</span></div>
+<div class="app" id="app"><aside class="side"><div class="logo"><img class="apc-seal" src="assets/apc-seal.png" alt="Asia Pacific College seal" width="48" height="48"><span>F.L.A.S.H.</span></div>
 <nav class="nav" id="nav" aria-label="Main"></nav>
 <div class="me"><div class="av" id="uav">U</div><div class="who"><b id="uname"></b><small id="urole"></small></div></div></aside>
 <main class="main" id="main" tabindex="-1"></main></div>
@@ -36,16 +37,16 @@ function head(t,sub,extra=''){return `<header class="head"><div><h1>${t}</h1><p>
 function boot(u){user=u;role=u.role;$('#uname').textContent=u.name;$('#urole').textContent=ROLES[role].title;
 $('#uav').textContent=u.name.replace(/^(Prof\.|Dir\.|Dr\.)\s*/,'').charAt(0).toUpperCase();
 $('#nav').innerHTML=ROLES[role].nav.map(([id,l,ic])=>`<button data-v="${id}" aria-label="${l}" onclick="go('${id}')"><i class="ph ${ic}"></i><span>${l}</span>${id==='session'?'<em class="livebadge" id="navlive" hidden></em>':''}</button>`).join('');
-go('home');if(window.tick)tick();const note=document.createElement('p');note.className='prototype-note';note.textContent='Sample attendance data and insights for demonstration.';$('#main').appendChild(note)}
+go('home');if(window.tick)tick();}
 function go(v){view=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-$('#main').innerHTML=VIEWS[role](v);$('#main').scrollTop=0;$('#main').focus({preventScroll:true});document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(window.tick)tick()}
+$('#main').innerHTML=VIEWS[role](v)+'<p class="prototype-note">Sample data and simulated insights for demonstration.</p>';$('#main').scrollTop=0;$('#main').focus({preventScroll:true});document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(window.tick)tick()}
 function modal(h){$('#modal').innerHTML=h;$('#scrim').classList.add('on')}
 function closeModal(){$('#scrim').classList.remove('on')}
 
 VIEWS.director=v=>{
 if(v==='home'){const vals=[85,92,88,95,90,96,91],days=vals.map((_,i)=>new Date(Date.now()-(6-i)*864e5).toLocaleDateString([],{weekday:'short'})),mx=Math.max(...vals);
 setTimeout(()=>document.querySelectorAll('.col i').forEach(b=>b.style.height=b.dataset.h+'%'),80);
-return head('Executive Portal','School-wide attendance overview','<select class="pick" aria-label="Term"><option>Midterm 2026-2027</option><option>Finals 2026-2027</option></select>')+`
+return head('Executive Portal','School-wide attendance overview','<select class="pick" aria-label="Term"><option>Midterm 2026-2027</option><option disabled>Finals 2026-2027 (unavailable)</option></select>')+`
 <section class="panel ledger"><div><small>Overall attendance</small><b>94.2%</b><span class="up"><i class="ph-bold ph-trend-up"></i>+1.2% from last term</span></div>
 <div><small>Tardiness rate</small><b style="color:var(--warn)">8.5%</b><span class="dn"><i class="ph-bold ph-trend-up"></i>+0.5% this week</span></div>
 <div><small>At-risk students</small><b style="color:var(--bad)">124</b><span>Nearing absence threshold</span></div>
@@ -57,7 +58,7 @@ return head('Executive Portal','School-wide attendance overview','<select class=
 if(v==='insights')return head('AI Insights','Patterns the engine found in this term\u2019s check-ins.')+`
 <div class="panel item"><span class="ico bad"><i class="ph ph-warning"></i></span><div><h4>Morning classes tardiness spike</h4><p>The AI engine detected a 5% increase in tardiness for 8:00 AM classes over the last two weeks, correlating with heavy traffic reports on SLEX.</p></div></div>
 <div class="panel item"><span class="ico ok"><i class="ph ph-trend-up"></i></span><div><h4>Improved STEM attendance</h4><p>STEM track attendance has improved by 2.4% since the new Dynamic QR scanning method was introduced.</p></div></div>`;
-if(v==='reports')return head('Export Reports','Share term results with the school board.')+`<div class="panel center"><i class="ph-duotone ph-file-pdf"></i><h3>Executive summary</h3><p>A PDF with attendance trends, AI insights and threshold alerts for the current term.</p><button class="btn full"><i class="ph-bold ph-download-simple"></i>Generate and download PDF</button></div>`};
+if(v==='reports')return head('Export Reports','Share term results with the school board.')+`<div class="panel center"><i class="ph-duotone ph-file-pdf"></i><h3>Executive summary</h3><p>A PDF with attendance trends, AI insights and threshold alerts for the current term.</p><button class="btn full" onclick="window.print()"><i class="ph-bold ph-download-simple"></i>Print / save sample report as PDF</button></div>`};
 
 const account=FlashAuth.requireRole('director');
 if(account) boot({name:account.name,role:'director'});

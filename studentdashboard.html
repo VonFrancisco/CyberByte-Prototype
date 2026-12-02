@@ -29,10 +29,11 @@
 </style>
 <link rel="stylesheet" href="portal.css">
 <script src="portal-auth.js"></script>
+<script src="idle-timeout.js" defer></script>
 <script src="camera.js"></script>
 </head>
 <body>
-<div class="app" id="app"><aside class="side"><div class="logo"><span class="bolt"><i class="ph-fill ph-lightning"></i></span><span>F.L.A.S.H.</span></div>
+<div class="app" id="app"><aside class="side"><div class="logo"><img class="apc-seal" src="assets/apc-seal.png" alt="Asia Pacific College seal" width="48" height="48"><span>F.L.A.S.H.</span></div>
 <nav class="nav" id="nav" aria-label="Main"></nav>
 <div class="me"><div class="av" id="uav">U</div><div class="who"><b id="uname"></b><small id="urole"></small></div></div></aside>
 <main class="main" id="main" tabindex="-1"></main></div>
@@ -49,7 +50,7 @@ function boot(){$('#uname').textContent=USER.name;$('#urole').textContent=USER.r
 $('#nav').innerHTML=NAV.map(([id,l,ic])=>`<button data-v="${id}" aria-label="${l}" onclick="go('${id}')"><i class="ph ${ic}"></i><span>${l}</span></button>`).join('');go('home')}
 function go(v){FlashCamera.stop();view=v;timers.forEach(clearTimeout);timers=[];
 document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-$('#main').innerHTML=render(v);$('#main').scrollTop=0;$('#main').focus({preventScroll:true});document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+$('#main').innerHTML=render(v)+'<p class="prototype-note">Sample attendance data. Camera preview does not record attendance.</p>';$('#main').scrollTop=0;$('#main').focus({preventScroll:true});document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
 function render(v){
 if(v==='home')return head('Welcome back, '+USER.name.split(' ')[0],'Here is your attendance overview for this semester.')+`
 <div class="notice"><i class="ph-fill ph-warning-circle"></i><div><b>Absence Threshold Alert</b><p>You have reached 3/4 allowed absences for <strong>CS101 - Data Structures</strong>. One more absence will result in an automatic drop warning.</p><div class="meter" aria-label="3 of 4 absences"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div></div></div>
@@ -67,7 +68,7 @@ if(v==='scan')return head('Scan QR / ID','Preview your camera for QR and physica
 if(v==='schedule')return head('My Schedule','Your classes for today.')+`
 <div class="panel slot next"><div class="t">08:00<small>to 09:30</small></div><div><h3>CS101 - Data Structures</h3><p>Room 304 &middot; Dr. Smith</p></div><span class="tag info">Next</span></div>
 <div class="panel slot later"><div class="t">10:00<small>to 11:30</small></div><div><h3>ENG201 - Literature</h3><p>Online &middot; Prof. Allen</p></div><span class="tag info">Later</span></div>`;
-if(v==='history')return head('Attendance History','Your recent check-in logs.','<button class="btn ghost"><i class="ph ph-funnel"></i>Filter</button>')+`
+if(v==='history')return head('Attendance History','Your recent check-in logs.','<select class="pick" aria-label="Attendance filter" onchange="document.querySelectorAll(&quot;.list>div&quot;).forEach(row=>row.hidden=this.value!==&quot;all&quot;&&!row.textContent.includes(this.value))"><option value="all">All attendance</option><option>Onsite</option><option>Online</option><option>Late</option></select>')+`
 <div class="panel list" style="overflow:hidden">
 <div><div><b>CS101 - Data Structures</b><small>Sept 28, 2026 &middot; 08:02 AM</small></div><span class="tag ok"><i class="ph-fill ph-map-pin"></i>Onsite (APC)</span></div>
 <div><div><b>ENG201 - Literature</b><small>Sept 27, 2026 &middot; 10:01 AM</small></div><span class="tag info"><i class="ph-fill ph-globe"></i>Online</span></div>

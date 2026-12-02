@@ -24,6 +24,7 @@ window.FlashCamera = (() => {
     if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
       message('Camera access requires localhost or HTTPS and a supported browser.'); return;
     }
+    if (!document.getElementById('vf') || !document.getElementById('scanbtn')) return;
     pending = true;
     const token = ++request;
     const button = document.getElementById('scanbtn');

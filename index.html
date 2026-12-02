@@ -9,14 +9,14 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --ink: #0d1220;
+            --ink: #062b50;
             --ink-soft: #687089;
             --paper: #faf8f3;
             --card: #ffffff;
             --line: #e7e4dc;
-            --brand: #3d5afe;
-            --brand-dark: #2e45d6;
-            --brand-tint: #ebeeff;
+            --brand: #004b8d;
+            --brand-dark: #003b70;
+            --brand-tint: #e8f2fb;
             --danger: #c83232;
         }
 
@@ -33,7 +33,7 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        button, input { font: inherit; }
+        button, input, select { font: inherit; }
         button { cursor: pointer; }
         :focus-visible { outline: 3px solid rgba(61, 90, 254, .35); outline-offset: 3px; }
 
@@ -65,7 +65,7 @@
             color: #fff;
             background:
                 radial-gradient(circle at 86% 10%, rgba(84, 113, 255, .38), transparent 34%),
-                linear-gradient(155deg, #1c2853 0%, var(--ink) 72%);
+                linear-gradient(155deg, #004b8d 0%, var(--ink) 72%);
         }
 
         .brand { display: flex; align-items: center; gap: 11px; }
@@ -76,7 +76,7 @@
             place-items: center;
             border-radius: 11px;
             color: #fff;
-            background: linear-gradient(155deg, #5471ff, var(--brand));
+            background: linear-gradient(155deg, #1267ac, var(--brand));
             font-family: 'Space Grotesk', sans-serif;
             font-size: 18px;
             font-weight: 700;
@@ -107,7 +107,7 @@
         .field { display: block; margin-bottom: 18px; }
         .field-label { display: flex; justify-content: space-between; margin-bottom: 8px; color: var(--ink); font-size: 13px; font-weight: 700; }
         .input-wrap { position: relative; }
-        input {
+        input, select {
             width: 100%;
             min-height: 48px;
             padding: 0 15px;
@@ -118,7 +118,7 @@
             outline: none;
             transition: border-color .2s, box-shadow .2s;
         }
-        input:focus { border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-tint); }
+        input:focus, select:focus { border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-tint); }
         input[type="password"] { padding-right: 76px; }
         .toggle-password { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); border: 0; color: var(--brand); background: transparent; font-size: 12px; font-weight: 700; }
         .form-options { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 2px 0 23px; color: var(--ink-soft); font-size: 12px; }
@@ -141,6 +141,14 @@
             .form-panel { padding: 34px 24px 44px; align-items: flex-start; }
             h2 { font-size: 27px; }
         }
+        .brand-panel { border-top:5px solid #ffce00; background:linear-gradient(155deg,#004b8d,#00335f) }
+        .brand-mark { color:#00335f; background:#ffce00; box-shadow:none }
+        .role-button.active { color:#00335f; background:#ffce00 }
+        .submit-button { color:#00335f; background:#ffce00; box-shadow:0 9px 18px rgba(0,75,141,.14) }
+        .submit-button:hover { background:#edbd00 }
+        input:focus { border-color:#004b8d; box-shadow:0 0 0 4px #e8f2fb }
+        :focus-visible { outline-color:#004b8d }
+        .login-apc-seal { width:64px; height:64px; object-fit:contain; flex-shrink:0 }
     </style>
 </head>
 <body>
@@ -148,119 +156,40 @@
         <section class="login-shell" aria-label="F.L.A.S.H. sign in">
             <aside class="brand-panel">
                 <div class="brand">
-                    <div class="brand-mark" aria-hidden="true">F</div>
+                    <img class="login-apc-seal" src="assets/apc-seal.png" alt="Asia Pacific College seal" width="64" height="64">
                     <div class="brand-name">F.L.A.S.H.</div>
                 </div>
                 <div class="brand-copy">
                     <p>Fast Logging Automated Secure Hybrid attendance for Senior High School Students of Asia Pacific College.</p>
                 </div>
-                <div class="brand-footer">Secure access for students, faculty, and academic directors.</div>
+                <div class="brand-footer">Asia Pacific College ? Student, faculty, and director portals.</div>
             </aside>
 
             <section class="form-panel">
                 <div class="form-content">
-                    <p class="eyebrow">Institutional access</p>
+                    <p class="eyebrow">Prototype demonstration</p>
                     <h2>Welcome back</h2>
-                    <p class="intro">Sign in with your school credentials to continue to your portal.</p>
+                    <p class="intro">Choose your role and sign in to explore your portal.</p>
 
-                    <div class="role-switcher" role="tablist" aria-label="Account type">
-                        <button class="role-button active" type="button" role="tab" aria-selected="true" data-role="student">Student</button>
-                        <button class="role-button" type="button" role="tab" aria-selected="false" data-role="professor">Professor</button>
-                        <button class="role-button" type="button" role="tab" aria-selected="false" data-role="director">Director</button>
+                    <div class="role-switcher" role="group" aria-label="Account type">
+                        <button class="role-button active" type="button" aria-pressed="true" data-role="student">Student</button>
+                        <button class="role-button" type="button" aria-pressed="false" data-role="professor">Professor</button>
+                        <button class="role-button" type="button" aria-pressed="false" data-role="director">Director</button>
                     </div>
 
-                    <form id="loginForm" novalidate>
-                        <label class="field">
-                            <span class="field-label" id="credentialLabel">Institutional email</span>
-                            <input id="credential" name="credential" type="email" autocomplete="username" placeholder="name@student.apc.edu.ph" required>
-                        </label>
-                        <label class="field">
-                            <span class="field-label">Password</span>
-                            <span class="input-wrap">
-                                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
-                                <button class="toggle-password" id="togglePassword" type="button" aria-label="Show password">Show</button>
-                            </span>
-                        </label>
-                        <div class="form-options">
-                            <label class="remember"><input type="checkbox" name="remember"> Remember me</label>
-                            <a class="help-link" href="mailto:flash-support@example.edu">Need help?</a>
-                        </div>
+                    <form id="loginForm">
+                        <label class="field"><span class="field-label">Email</span><input id="credential" name="demoEmail" type="email" autocomplete="off" placeholder="Enter your email" required></label>
+                        <label class="field"><span class="field-label">Password</span><span class="input-wrap"><input id="password" name="demoPassword" type="password" autocomplete="off" placeholder="Enter your password" required><button class="toggle-password" id="togglePassword" type="button" aria-label="Show password">Show</button></span></label>
+                        <div class="form-options">Access lasts for this browser session</div>
                         <button class="submit-button" type="submit">Sign in as Student</button>
                         <p class="status" id="status" role="status" aria-live="polite"></p>
                     </form>
-                    <p class="security-note">Prototype access: use your school email and any nonempty password. Your display name is derived from your email; no password is stored.</p>
+                    <p class="security-note">Frontend prototype: passwords are not verified, stored, or sent. Your display name is derived from your email.</p>
                 </div>
             </section>
         </section>
     </main>
 
-    <script>
-        const roleDetails = {
-            student: { placeholder: 'name@student.apc.edu.ph', domain: '@student.apc.edu.ph', button: 'Sign in as Student', portal: 'studentdashboard.html' },
-            professor: { placeholder: 'name@apc.edu.ph', domain: '@apc.edu.ph', button: 'Sign in as Professor', portal: 'professordashboard.html' },
-            director: { placeholder: 'name@apc.edu.ph', domain: '@apc.edu.ph', button: 'Sign in as Director', portal: 'directordashboard.html' }
-        };
-
-        const roleButtons = document.querySelectorAll('.role-button');
-        const credential = document.getElementById('credential');
-        const submitButton = document.querySelector('.submit-button');
-        const status = document.getElementById('status');
-        let selectedRole = 'student';
-
-        roleButtons.forEach((button) => {
-            button.addEventListener('click', () => {
-                const details = roleDetails[button.dataset.role];
-                selectedRole = button.dataset.role;
-                roleButtons.forEach((item) => {
-                    const isActive = item === button;
-                    item.classList.toggle('active', isActive);
-                    item.setAttribute('aria-selected', isActive);
-                });
-                credential.placeholder = details.placeholder;
-                submitButton.textContent = details.button;
-                status.textContent = '';
-                credential.focus();
-            });
-        });
-
-        document.getElementById('togglePassword').addEventListener('click', (event) => {
-            const password = document.getElementById('password');
-            const isVisible = password.type === 'text';
-            password.type = isVisible ? 'password' : 'text';
-            event.currentTarget.textContent = isVisible ? 'Show' : 'Hide';
-            event.currentTarget.setAttribute('aria-label', isVisible ? 'Show password' : 'Hide password');
-        });
-
-        document.getElementById('loginForm').addEventListener('submit', (event) => {
-            event.preventDefault();
-            const email = credential.value.trim().toLowerCase();
-            const details = roleDetails[selectedRole];
-            if (!email || !document.getElementById('password').value) {
-                status.style.color = '';
-                status.textContent = 'Enter your institutional email and password to continue.';
-                return;
-            }
-            if (!credential.validity.valid || !email.endsWith(details.domain)) {
-                status.style.color = '';
-                status.textContent = `Use your ${selectedRole} email ending in ${details.domain}.`;
-                return;
-            }
-
-            // Save state to session storage
-            sessionStorage.setItem('flashRole', selectedRole);
-            sessionStorage.setItem('flashUser', email);
-
-            status.style.color = '#1e8e5a';
-            status.textContent = 'Authentication successful! Redirecting to portal...';
-
-            setTimeout(() => {
-                if (selectedRole === 'student') {
-                    window.location.href = 'studentdashboard.html';
-                } else {
-                    window.location.href = `${selectedRole}dashboard.html`;
-                }
-            }, 1000);
-        });
-    </script>
+    <script src="portal-auth.js" defer></script>
 </body>
 </html>

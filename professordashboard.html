@@ -14,9 +14,10 @@
 
 <link rel="stylesheet" href="portal.css">
 <script src="portal-auth.js"></script>
+<script src="idle-timeout.js" defer></script>
 </head>
 <body>
-<div class="app" id="app"><aside class="side"><div class="logo"><span class="bolt"><i class="ph-fill ph-lightning"></i></span><span>F.L.A.S.H.</span></div>
+<div class="app" id="app"><aside class="side"><div class="logo"><img class="apc-seal" src="assets/apc-seal.png" alt="Asia Pacific College seal" width="48" height="48"><span>F.L.A.S.H.</span></div>
 <nav class="nav" id="nav" aria-label="Main"></nav>
 <div class="me"><div class="av" id="uav">U</div><div class="who"><b id="uname"></b><small id="urole"></small></div></div></aside>
 <main class="main" id="main" tabindex="-1"></main></div>
@@ -36,9 +37,9 @@ function head(t,sub,extra=''){return `<header class="head"><div><h1>${t}</h1><p>
 function boot(u){user=u;role=u.role;$('#uname').textContent=u.name;$('#urole').textContent=ROLES[role].title;
 $('#uav').textContent=u.name.replace(/^(Prof\.|Dir\.|Dr\.)\s*/,'').charAt(0).toUpperCase();
 $('#nav').innerHTML=ROLES[role].nav.map(([id,l,ic])=>`<button data-v="${id}" aria-label="${l}" onclick="go('${id}')"><i class="ph ${ic}"></i><span>${l}</span>${id==='session'?'<em class="livebadge" id="navlive" hidden></em>':''}</button>`).join('');
-go('home');if(window.tick)tick();const note=document.createElement('p');note.className='prototype-note';note.textContent='Sample attendance data and insights for demonstration.';$('#main').appendChild(note)}
+go('home');if(window.tick)tick();}
 function go(v){view=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-$('#main').innerHTML=VIEWS[role](v);$('#main').scrollTop=0;$('#main').focus({preventScroll:true});document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(window.tick)tick()}
+$('#main').innerHTML=VIEWS[role](v)+'<p class="prototype-note">Sample data and simulated insights for demonstration.</p>';$('#main').scrollTop=0;$('#main').focus({preventScroll:true});document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(window.tick)tick()}
 function modal(h){$('#modal').innerHTML=h;$('#scrim').classList.add('on')}
 function closeModal(){$('#scrim').classList.remove('on')}
 
@@ -55,7 +56,7 @@ function startSession(){if(!S.get()){const n=Date.now();S.set({course:COURSE,sta
 function qrSvg(seed){let x=(seed>>>0)||1;const r=()=>(x^=x<<13,x^=x>>>17,x^=x<<5,(x>>>0)/4294967296),N=25,c=9;let p='';
 for(let i=0;i<N;i++)for(let j=0;j<N;j++){if((i<8&&j<8)||(i<8&&j>=N-8)||(i>=N-8&&j<8))continue;if(r()>.52)p+=`M${j*c} ${i*c}h${c}v${c}h-${c}z`}
 const f=(i,j)=>`M${j*c} ${i*c}h${7*c}v${7*c}h-${7*c}zM${(j+1)*c} ${(i+1)*c}h${5*c}v${5*c}h-${5*c}zM${(j+2)*c} ${(i+2)*c}h${3*c}v${3*c}h-${3*c}z`;
-return `<svg viewBox="0 0 ${N*c} ${N*c}" role="img" aria-label="Attendance QR code"><path fill="currentColor" fill-rule="evenodd" d="${p+f(0,0)+f(0,N-7)+f(N-7,0)}"/></svg>`}
+return `<svg viewBox="0 0 ${N*c} ${N*c}" role="img" aria-label="Simulated QR pattern, not a scannable attendance code"><path fill="currentColor" fill-rule="evenodd" d="${p+f(0,0)+f(0,N-7)+f(N-7,0)}"/></svg>`}
 const rowHtml=(c,fresh)=>`<div class="ri${fresh?' new':''}"><div class="av">${c.name[0]}</div><div><b>${c.name}${c.name==='David Kim'?' <span class="tag bad">Absence threshold</span>':''}</b><small>Checked in at ${new Date(c.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</small></div><i class="ph-fill ph-check-circle"></i></div>`;
 function paintRoster(s,fresh){const l=$('#rlist');if(!l)return;
 l.innerHTML=s.checkins.length?[...s.checkins].reverse().map((c,i)=>rowHtml(c,fresh&&!i)).join(''):`<div class="empty"><i class="ph ph-users"></i><p>Waiting for students to check in</p></div>`;
@@ -98,7 +99,7 @@ return head('Live Session',`${s.course} &middot; Room 304`,'<span class="tag ok"
 <div class="top"><h2>Check-in is open</h2><span class="tag">Closes automatically</span></div>
 <div class="stagebody"><div><div class="timer" id="timer" role="timer" aria-label="Time remaining"><span class="dg">3</span><span class="dg">0</span><span class="colon">:</span><span class="dg">0</span><span class="dg">0</span></div>
 <p class="tnote">The timer keeps running while you visit other tabs.</p><div class="bar"><i id="tbar"></i></div></div>
-<div class="ticket"><div style="position:relative"><div id="qr"></div><span class="qrlogo"><i class="ph-fill ph-lightning"></i></span></div><small>New code every 30 seconds</small><div class="bar"><i id="kbar"></i></div></div></div>
+<div class="ticket"><div style="position:relative"><div id="qr"></div><span class="qrlogo"><i class="ph-fill ph-lightning"></i></span></div><small>Demo pattern refreshes every 30 seconds</small><div class="bar"><i id="kbar"></i></div></div></div>
 <button class="btn bad" style="position:relative" onclick="endSession()"><i class="ph-bold ph-stop-circle"></i>End session now</button></section>
 <aside class="panel roster"><div class="rhead"><div class="row"><h3>Live roster</h3><span><b id="cnt">0</b> / ${CAP}</span></div><div class="bar"><i id="cbar" style="width:0"></i></div></div><div class="rlist" id="rlist"></div></aside></div>`}
 if(v==='reports')return head('Class Reports','Past attendance for your classes.')+`<div class="panel" style="overflow:hidden"><table><thead><tr><th>Date</th><th>Class</th><th>Present</th><th>Late</th></tr></thead><tbody>
