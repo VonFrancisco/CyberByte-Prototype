@@ -10,7 +10,7 @@ let inactivityTime = function () {
     function logout() {
         sessionStorage.removeItem('flashRole');
         sessionStorage.removeItem('flashUser');
-        window.location.href = 'login.html?timeout=true';
+        window.location.href = 'index.html?timeout=true';
     }
 
     function resetTimer() {
